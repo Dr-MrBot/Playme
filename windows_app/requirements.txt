@@ -1,0 +1,4 @@
+pywebview>=6.2.1
+screen-brightness-control>=0.26.0
+pillow>=12.1.0
+pyinstaller>=6.22.2

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.idsig
+*.keystore
+*.jks
+android_app/build/
+windows_app/build/
+build/
+dist/
+.DS_Store
+Thumbs.db
