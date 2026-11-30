@@ -257,11 +257,17 @@ iframe[src*="ads"],
     }
 }
 
-/* ==================== Full-Screen Cover Video Player (Desktop + Mobile) ==================== */
+/* ==================== Full-Screen Cover Video Player (Desktop + Mobile Unified) ==================== */
 html.pm-widescreen #player:not(.hide),
-html.pm-widescreen .player:not(.hide) {
+html.pm-widescreen .player:not(.hide),
+html.pm-mobile #player:not(.hide),
+html.pm-mobile .player:not(.hide) {
     position: fixed !important;
     inset: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
     max-width: 100vw !important;
@@ -283,7 +289,19 @@ html.pm-widescreen .player:not(.hide) .jwplayer,
 html.pm-widescreen .player:not(.hide) .jw-wrapper,
 html.pm-widescreen .player:not(.hide) .jw-media,
 html.pm-widescreen .player:not(.hide) iframe,
-html.pm-widescreen .nm-player-ancestor {
+html.pm-mobile #player:not(.hide) .player-box,
+html.pm-mobile #player:not(.hide) #jw,
+html.pm-mobile #player:not(.hide) .jwplayer,
+html.pm-mobile #player:not(.hide) .jw-wrapper,
+html.pm-mobile #player:not(.hide) .jw-media,
+html.pm-mobile #player:not(.hide) iframe,
+html.pm-mobile .player:not(.hide) .player-box,
+html.pm-mobile .player:not(.hide) .jwplayer,
+html.pm-mobile .player:not(.hide) .jw-wrapper,
+html.pm-mobile .player:not(.hide) .jw-media,
+html.pm-mobile .player:not(.hide) iframe,
+.nm-player-ancestor {
+    position: relative !important;
     width: 100% !important;
     height: 100% !important;
     max-width: 100vw !important;
@@ -292,25 +310,64 @@ html.pm-widescreen .nm-player-ancestor {
     padding: 0 !important;
     transform: none !important;
 }
+#player:not(.hide) .jw-aspect,
+.player:not(.hide) .jw-aspect {
+    display: none !important;
+    padding-top: 0 !important;
+}
 html.pm-widescreen #player:not(.hide) .jwplayer.jw-stretch-uniform video,
-html.pm-widescreen #player:not(.hide) .jw-breakpoint-7.jw-stretch-uniform video,
-html.pm-widescreen #player:not(.hide) .jw-breakpoint-6.jw-stretch-uniform video,
-html.pm-widescreen #player:not(.hide) .jw-breakpoint-5.jw-stretch-uniform video,
-html.pm-widescreen #player:not(.hide) .jw-breakpoint-4.jw-stretch-uniform video,
 html.pm-widescreen #player:not(.hide) video,
 html.pm-widescreen .player:not(.hide) video,
-html.pm-widescreen video {
+html.pm-widescreen video,
+html.pm-mobile #player:not(.hide) .jwplayer video,
+html.pm-mobile #player:not(.hide) video,
+html.pm-mobile .player:not(.hide) video,
+html.pm-mobile video {
+    position: absolute !important;
+    inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
-    max-width: 100vw !important;
-    max-height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
     object-fit: contain !important;
     background: #000000 !important;
 }
-html.pm-widescreen.pm-video-fill #player:not(.hide) .jwplayer video,
-html.pm-widescreen.pm-video-fill #player:not(.hide) video,
-html.pm-widescreen.pm-video-fill video {
+html.pm-video-fill #player:not(.hide) .jwplayer video,
+html.pm-video-fill #player:not(.hide) video,
+html.pm-video-fill .player:not(.hide) video,
+html.pm-video-fill video {
     object-fit: cover !important;
+}
+
+#pm-player-fit-btn {
+    position: fixed;
+    top: 14px;
+    left: 16px;
+    z-index: 2147483642;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(12, 8, 28, 0.72));
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    color: #f8fafc;
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    display: none;
+    align-items: center;
+    gap: 5px;
+}
+html.pm-video-playing #pm-player-fit-btn {
+    display: inline-flex;
+}
+#pm-player-fit-btn.active {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 48%, #d946ef 100%);
+    border-color: rgba(255, 255, 255, 0.48);
 }
 
 /* ==================== Mobile Shiny Violet Liquid Glass Styling (< 768px / Phone Screens) ==================== */
@@ -499,24 +556,7 @@ html.pm-widescreen.pm-video-fill video {
     }
 }
 
-/* Mobile Fullscreen / Video Cover Support */
-html.pm-mobile #player:not(.hide),
-html.pm-mobile .player:not(.hide) {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    background: #000000 !important;
-    z-index: 2147483630 !important;
-}
-html.pm-mobile #player:not(.hide) video,
-html.pm-mobile .player:not(.hide) video,
-html.pm-mobile #player:not(.hide) .jwplayer,
-html.pm-mobile #player:not(.hide) .jw-wrapper {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-}
+/* Video Fullscreen CSS handled uniformly above for both Desktop and Mobile */
 
 /* ==================== Playme Floating Shiny Liquid Glass Dock ==================== */
 #pm-glass-bar {
@@ -718,15 +758,19 @@ html.pm-mobile #player:not(.hide) .jw-wrapper {
     .pm-status-pill { display: none !important; }
 }
 @media (max-width: 440px) {
-    .pm-mobile-hide-extra { display: none !important; }
+    .pm-mobile-hide-extra,
+    .pm-dev-lbl { display: none !important; }
     #pm-btn-reload { display: none !important; }
-    #pm-glass-bar { padding: 0 10px; gap: 4px; }
+    #pm-glass-bar { padding: 0 8px; gap: 3px; }
     .pm-bar-group { gap: 4px; }
-    .pm-brand { font-size: 15px; gap: 5px; }
-    .pm-brand img { width: 24px; height: 24px; }
-    .pm-gbtn { height: 34px; padding: 0 8px; font-size: 11.5px; gap: 4px; }
+    .pm-brand { font-size: 14.5px; gap: 4px; }
+    .pm-brand img { width: 22px; height: 22px; }
+    .pm-gbtn { height: 34px; padding: 0 7px; font-size: 11px; gap: 3px; }
     .pm-pill-group { height: 34px; }
-    .pm-pill-group .pm-gbtn { height: 28px; padding: 0 8px; }
+    .pm-pill-group .pm-gbtn { height: 28px; padding: 0 7px; }
+}
+@media (max-width: 375px) {
+    .pm-search-lbl { display: none !important; }
 }
 
 /* Brightness Popover */
@@ -752,9 +796,11 @@ html.pm-mobile #player:not(.hide) .jw-wrapper {
 .pm-bright-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #f1f5f9; }
 #pm-bright-range { width: 100%; accent-color: #ef4444; cursor: pointer; }
 
-/* ==================== Playme Unified All-OTT Search Modal ==================== */
+/* ==================== Playme Unified All-OTT Search, OTT Switcher & Dev Modals ==================== */
 #pm-search-modal,
-#pm-dev-modal {
+#pm-dev-modal,
+#pm-ott-modal,
+#pm-ott-switch-modal {
     position: fixed;
     inset: 0;
     z-index: 2147483645;
@@ -770,15 +816,73 @@ html.pm-mobile #player:not(.hide) .jw-wrapper {
     overflow-y: auto;
 }
 #pm-search-modal.open,
-#pm-dev-modal.open {
+#pm-dev-modal.open,
+#pm-ott-modal.open,
+#pm-ott-switch-modal.open {
     display: flex;
 }
-#pm-dev-modal {
-    align-items: flex-start;
+#pm-dev-modal,
+#pm-ott-modal,
+#pm-ott-switch-modal {
+    align-items: center;
     padding: 58px 16px 28px;
 }
-#pm-dev-modal .pm-dev-panel {
+#pm-dev-modal .pm-dev-panel,
+#pm-ott-modal .pm-glass-panel,
+#pm-ott-switch-modal .pm-glass-panel {
     margin: auto;
+}
+.pm-ott-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+.pm-ott-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    border-radius: 16px;
+    border: 1px solid rgba(167, 139, 250, 0.24);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.pm-ott-card:hover {
+    transform: translateY(-2px);
+    background: rgba(139, 92, 246, 0.24);
+    border-color: rgba(192, 132, 252, 0.65);
+}
+.pm-ott-card.active {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.42), rgba(217, 70, 239, 0.30));
+    border-color: rgba(232, 121, 249, 0.72);
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+}
+.pm-ott-card img {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    object-fit: contain;
+}
+.pm-ott-cta-big {
+    width: 100%;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 48%, #d946ef 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(139, 92, 246, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+    margin: 12px 0 8px;
 }
 
 .pm-glass-panel {
@@ -1278,7 +1382,7 @@ _SCRIPT_TEMPLATE = r"""
     var isAndroidHost = !!(window.PlaymeAndroid);
     window.__PM_STATE__ = window.__PM_STATE__ || {
         widescreen: !isAndroidHost,
-        videoFill: false,
+        videoFill: isAndroidHost,
         muted: false,
         zoomPct: 100,
         brightness: 100,
@@ -1537,34 +1641,225 @@ _SCRIPT_TEMPLATE = r"""
             };
         }
 
-        // Override open_ott so users NEVER get "Go to OTT section and Watch there"
+        // Override open_ott so cross-OTT clicks prompt/switch cleanly instead of dead-ending
         if (typeof window.open_ott === "function" && !window.open_ott.__pmPatched) {
             var patchedOpenOtt = function (id) {
-                window.__PM_OPEN_TITLE__(String(id || ""), "");
+                var hint = "";
+                try {
+                    var ev = window.event;
+                    var tgt = ev && ev.target ? ev.target : null;
+                    if (tgt && tgt.closest) {
+                        if (tgt.closest(".pv_row, .result-pv")) hint = "pv";
+                        else if (tgt.closest(".hs_row, .result-hs")) hint = "hs";
+                        else if (tgt.closest(".nf_row, .result-nf")) hint = "nf";
+                    }
+                } catch (e) {}
+                window.__PM_OPEN_TITLE__(String(id || ""), hint, "");
             };
             patchedOpenOtt.__pmPatched = true;
             window.open_ott = patchedOpenOtt;
         }
     }
 
-    // 3. Unified Multi-OTT Search & Auto-Open (No Need to Shift OTT!)
-    function resolveOttIdMap() {
-        var map = { nf: "nf", pv: "pv", hs: "hs" };
+    // 3. Multi-OTT Discovery, Global Switcher & Cross-OTT Availability Popup
+    var DEFAULT_OTTS = [
+        { key: "nf", id: "nf", label: "Netflix", img: "", badgeColor: "#e50914", badgeTxt: "N" },
+        { key: "pv", id: "pv", label: "Prime Video", img: "", badgeColor: "#00a8e1", badgeTxt: "P" },
+        { key: "hs", id: "hs", label: "Disney+ Hotstar", img: "", badgeColor: "#10b981", badgeTxt: "D+" }
+    ];
+
+    function discoverOtts() {
+        var found = [];
+        var seen = {};
         var els = document.querySelectorAll(".ott-act");
         for (var i = 0; i < els.length; i++) {
             var el = els[i];
             var oid = el.getAttribute("data-ott") || "";
-            var img = el.querySelector("img");
-            var src = img ? (img.getAttribute("src") || "").toLowerCase() : "";
-            var low = (oid + " " + src).toLowerCase();
-            if (low.indexOf("nf") !== -1 || low.indexOf("netflix") !== -1) map.nf = oid;
-            else if (low.indexOf("pv") !== -1 || low.indexOf("prime") !== -1) map.pv = oid;
-            else if (low.indexOf("hs") !== -1 || low.indexOf("hotstar") !== -1 || low.indexOf("disney") !== -1) map.hs = oid;
+            if (!oid) continue;
+            var imgEl = el.querySelector("img");
+            var src = imgEl ? (imgEl.getAttribute("src") || "") : "";
+            var alt = imgEl ? (imgEl.getAttribute("alt") || "") : "";
+            var low = (oid + " " + src + " " + alt).toLowerCase();
+            var key = oid;
+            var label = alt || oid.toUpperCase();
+            if (low.indexOf("nf") !== -1 || low.indexOf("netflix") !== -1) { key = "nf"; label = "Netflix"; }
+            else if (low.indexOf("pv") !== -1 || low.indexOf("prime") !== -1) { key = "pv"; label = "Prime Video"; }
+            else if (low.indexOf("hs") !== -1 || low.indexOf("hotstar") !== -1 || low.indexOf("disney") !== -1) { key = "hs"; label = "Disney+ Hotstar"; }
+            var isAct = el.classList.contains("active") || !!(el.closest && el.closest(".active"));
+            if (!seen[oid]) {
+                seen[oid] = true;
+                found.push({ key: key, id: oid, label: label, img: src, active: isAct });
+            }
         }
+        try {
+            if (found.length) {
+                localStorage.setItem("pm_ott_catalog", JSON.stringify(found));
+            } else {
+                var saved = JSON.parse(localStorage.getItem("pm_ott_catalog") || "[]");
+                if (Array.isArray(saved) && saved.length) found = saved;
+            }
+        } catch (e) {}
+        DEFAULT_OTTS.forEach(function (d) {
+            var hasKey = found.some(function (f) { return f.key === d.key || f.id === d.id; });
+            if (!hasKey) found.push({ key: d.key, id: d.id, label: d.label, img: d.img, badgeColor: d.badgeColor, badgeTxt: d.badgeTxt, active: false });
+        });
+        return found;
+    }
+
+    function resolveOttIdMap() {
+        var map = { nf: "nf", pv: "pv", hs: "hs" };
+        discoverOtts().forEach(function (o) {
+            if (o.key === "nf" || o.key === "pv" || o.key === "hs") map[o.key] = o.id;
+        });
         return map;
     }
 
-    window.__PM_OPEN_TITLE__ = function (id, ottKey) {
+    function ottLabelFromKey(key) {
+        if (!key) return "";
+        var low = String(key).toLowerCase();
+        if (low === "nf" || low.indexOf("netflix") !== -1) return "Netflix";
+        if (low === "pv" || low.indexOf("prime") !== -1) return "Prime Video";
+        if (low === "hs" || low.indexOf("hotstar") !== -1 || low.indexOf("disney") !== -1) return "Disney+ Hotstar";
+        var match = discoverOtts().filter(function (o) { return o.id === key || o.key === key; })[0];
+        return match ? match.label : String(key).toUpperCase();
+    }
+
+    function getCurrentOttLabel() {
+        var act = discoverOtts().filter(function (o) { return o.active; })[0];
+        if (act) return act.label;
+        try { return localStorage.getItem("pm_active_ott") || "Current OTT"; } catch (e) { return "Current OTT"; }
+    }
+
+    function switchToOtt(targetOttId, pendingPostId, label) {
+        var disp = label || ottLabelFromKey(targetOttId) || targetOttId;
+        window.__PM_SHOW_TOAST__("Playme", "Switching OTT to " + disp + "...", "#a855f7", 4500);
+        try {
+            localStorage.setItem("pm_active_ott", disp);
+            if (pendingPostId) sessionStorage.setItem("pm_pending_post", String(pendingPostId));
+            else sessionStorage.removeItem("pm_pending_post");
+        } catch (e) {}
+
+        var body = new URLSearchParams();
+        body.set("ott", targetOttId);
+        fetch("/mobile/setting.php", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body.toString()
+        }).then(function () {
+            location.reload();
+        }).catch(function () {
+            window.__PM_SHOW_TOAST__("Playme", "Could not switch OTT automatically. Please try again.", "#ef4444", 3500);
+        });
+    }
+
+    function openOttModal() {
+        if (!isTopFrame || !document.body) return;
+        var modal = document.getElementById("pm-ott-modal");
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "pm-ott-modal";
+            modal.innerHTML = [
+                '<div class="pm-glass-panel" style="width:min(560px,100%);">',
+                '  <div class="pm-modal-head">',
+                '    <div class="pm-modal-title"><img src="' + PLAYME_LOGO_URI + '" style="width:22px;height:22px;object-fit:contain;"><span>Switch OTT Platform</span></div>',
+                '    <button type="button" class="pm-close-x" id="pm-ott-close">✕</button>',
+                '  </div>',
+                '  <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 10px;">Select any platform below to browse and stream its catalog:</p>',
+                '  <div class="pm-ott-grid" id="pm-ott-grid"></div>',
+                '</div>'
+            ].join("");
+            document.body.appendChild(modal);
+            modal.querySelector("#pm-ott-close").onclick = function () { modal.classList.remove("open"); };
+            modal.onclick = function (e) { if (e.target === modal) modal.classList.remove("open"); };
+        }
+        var grid = modal.querySelector("#pm-ott-grid");
+        var list = discoverOtts();
+        var curLabel = getCurrentOttLabel();
+        grid.innerHTML = "";
+        list.forEach(function (o) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pm-ott-card" + ((o.active || o.label === curLabel) ? " active" : "");
+            btn.innerHTML =
+                (o.img ? '<img src="' + o.img + '" alt="">' : '<span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:' + (o.badgeColor || '#7c3aed') + ';color:#fff;font-size:17px;font-weight:900;">' + (o.badgeTxt || o.label.charAt(0)) + '</span>') +
+                '<span>' + o.label + '</span>' +
+                ((o.active || o.label === curLabel) ? '<span style="font-size:10px;color:#e9d5ff;">Active</span>' : '<span style="font-size:10px;color:#94a3b8;">Tap to switch</span>');
+            btn.onclick = function () {
+                modal.classList.remove("open");
+                switchToOtt(o.id, "", o.label);
+            };
+            grid.appendChild(btn);
+        });
+        modal.classList.add("open");
+    }
+
+    function openOttSwitchPrompt(postId, suggestedOttKey, titleName) {
+        if (!isTopFrame || !document.body) return;
+        var map = resolveOttIdMap();
+        var targetId = suggestedOttKey ? (map[suggestedOttKey] || suggestedOttKey) : "";
+        var targetName = ottLabelFromKey(suggestedOttKey);
+        var curName = getCurrentOttLabel();
+
+        var modal = document.getElementById("pm-ott-switch-modal");
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "pm-ott-switch-modal";
+            modal.innerHTML = [
+                '<div class="pm-glass-panel" style="width:min(520px,100%);text-align:center;">',
+                '  <div class="pm-modal-head">',
+                '    <div class="pm-modal-title"><img src="' + PLAYME_LOGO_URI + '" style="width:22px;height:22px;object-fit:contain;"><span id="pm-ots-head">Switch OTT Platform</span></div>',
+                '    <button type="button" class="pm-close-x" id="pm-ots-close">✕</button>',
+                '  </div>',
+                '  <div id="pm-ots-msg" style="font-size:13.5px;color:#e2e8f0;line-height:1.5;margin-bottom:8px;"></div>',
+                '  <div id="pm-ots-primary-wrap"></div>',
+                '  <div style="font-size:11.5px;color:#94a3b8;margin:10px 0 6px;">Or choose another OTT to switch & watch:</div>',
+                '  <div class="pm-ott-grid" id="pm-ots-grid"></div>',
+                '</div>'
+            ].join("");
+            document.body.appendChild(modal);
+            modal.querySelector("#pm-ots-close").onclick = function () { modal.classList.remove("open"); };
+            modal.onclick = function (e) { if (e.target === modal) modal.classList.remove("open"); };
+        }
+
+        var headEl = modal.querySelector("#pm-ots-head");
+        var msgEl = modal.querySelector("#pm-ots-msg");
+        var priWrap = modal.querySelector("#pm-ots-primary-wrap");
+        var otsGrid = modal.querySelector("#pm-ots-grid");
+
+        var titlePrefix = titleName ? ('<b>"' + titleName + '"</b> ') : "This video ";
+        if (targetId && targetName) {
+            headEl.textContent = "Available on " + targetName;
+            msgEl.innerHTML = titlePrefix + 'is on <b>' + targetName + '</b> (you are on <b>' + curName + '</b>). Switch OTT to play it?';
+            priWrap.innerHTML = '<button type="button" class="pm-ott-cta-big" id="pm-ots-go">Switch to ' + targetName + ' &amp; Watch</button>';
+            priWrap.querySelector("#pm-ots-go").onclick = function () {
+                modal.classList.remove("open");
+                switchToOtt(targetId, postId, targetName);
+            };
+        } else {
+            headEl.textContent = "Different OTT Required";
+            msgEl.innerHTML = titlePrefix + 'is not available on <b>' + curName + '</b>. Switch to the platform where it is available:';
+            priWrap.innerHTML = "";
+        }
+
+        otsGrid.innerHTML = "";
+        discoverOtts().forEach(function (o) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "pm-ott-card" + (o.label === targetName ? " active" : "");
+            b.innerHTML =
+                (o.img ? '<img src="' + o.img + '" alt="">' : '<span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:' + (o.badgeColor || (o.key === 'nf' ? '#e50914' : o.key === 'pv' ? '#00a8e1' : '#10b981')) + ';color:#fff;font-size:16px;font-weight:900;">' + (o.badgeTxt || o.label.charAt(0)) + '</span>') +
+                '<span>' + o.label + '</span>';
+            b.onclick = function () {
+                modal.classList.remove("open");
+                switchToOtt(o.id, postId, o.label);
+            };
+            otsGrid.appendChild(b);
+        });
+        modal.classList.add("open");
+    }
+
+    window.__PM_OPEN_TITLE__ = function (id, ottKey, titleName) {
         if (!id) return;
         closeSearchModal();
         var t = (document.querySelector(".body") || document.body).getAttribute("data-time") || "";
@@ -1574,11 +1869,11 @@ _SCRIPT_TEMPLATE = r"""
             if (typeof window.set_model_post === "function") {
                 window.set_model_post(id);
             } else {
-                window.__PM_SHOW_TOAST__("Playme", "Opening title...", "#38bdf8", 2500);
+                window.__PM_SHOW_TOAST__("Playme", "Opening title...", "#a855f7", 2500);
             }
         }
 
-        // First probe post.php directly; if active OTT already matches, open immediately with zero reload!
+        // Probe active OTT's post.php; if playable right away open directly, otherwise show OTT Switch popup!
         fetch(extra + "/mobile/post.php?id=" + encodeURIComponent(id) + "&t=" + encodeURIComponent(t), {
             credentials: "include"
         }).then(function (r) { return r.json(); }).then(function (data) {
@@ -1586,48 +1881,28 @@ _SCRIPT_TEMPLATE = r"""
                 openDirect();
                 return;
             }
-            switchOttAndOpen();
+            openOttSwitchPrompt(id, ottKey, titleName || (data && data.title) || "");
         }).catch(function () {
-            switchOttAndOpen();
+            openOttSwitchPrompt(id, ottKey, titleName || "");
         });
-
-        function switchOttAndOpen() {
-            var map = resolveOttIdMap();
-            var candidates = [];
-            if (ottKey && map[ottKey]) candidates.push(map[ottKey]);
-            if (ottKey && candidates.indexOf(ottKey) === -1) candidates.push(ottKey);
-            ["nf", "pv", "hs"].forEach(function (k) {
-                if (candidates.indexOf(map[k]) === -1) candidates.push(map[k]);
-            });
-            var targetOtt = candidates[0] || ottKey || "nf";
-            window.__PM_SHOW_TOAST__("Playme", "Loading from catalog...", "#38bdf8", 4000);
-            try { sessionStorage.setItem("pm_pending_post", id); } catch (e) {}
-
-            var body = new URLSearchParams();
-            body.set("ott", targetOtt);
-            fetch("/mobile/setting.php", {
-                method: "POST",
-                credentials: "include",
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: body.toString()
-            }).then(function () {
-                location.reload();
-            }).catch(function () {
-                openDirect();
-            });
-        }
     };
 
     function checkPendingOpen() {
         if (!isTopFrame) return;
         try {
             var pendingId = sessionStorage.getItem("pm_pending_post");
-            if (pendingId && typeof window.set_model_post === "function") {
-                sessionStorage.removeItem("pm_pending_post");
-                setTimeout(function () {
-                    window.set_model_post(pendingId);
-                }, 450);
-            }
+            if (!pendingId) return;
+            var attempts = 0;
+            var timer = setInterval(function () {
+                attempts++;
+                if (typeof window.set_model_post === "function") {
+                    clearInterval(timer);
+                    sessionStorage.removeItem("pm_pending_post");
+                    setTimeout(function () { window.set_model_post(pendingId); }, 250);
+                } else if (attempts > 36) {
+                    clearInterval(timer);
+                }
+            }, 250);
         } catch (e) {}
     }
 
@@ -1806,7 +2081,7 @@ _SCRIPT_TEMPLATE = r"""
             }
             var cap = card.querySelector(".pm-card-cap");
             if (cap) cap.textContent = item.title;
-            card.onclick = function () { window.__PM_OPEN_TITLE__(item.id, item.ott); };
+            card.onclick = function () { window.__PM_OPEN_TITLE__(item.id, item.ott, item.title); };
             grid.appendChild(card);
         });
     }
@@ -1882,6 +2157,38 @@ _SCRIPT_TEMPLATE = r"""
         document.documentElement.classList.toggle("pm-has-bar", isTopFrame && !!st.showBar && !st.fullscreen && !st.videoPlaying);
     }
 
+    function ensurePlayerFitBtn() {
+        if (!isTopFrame || !document.body) return;
+        var b = document.getElementById("pm-player-fit-btn");
+        if (!b) {
+            b = document.createElement("button");
+            b.id = "pm-player-fit-btn";
+            b.type = "button";
+            document.body.appendChild(b);
+            b.onclick = function () {
+                window.__PM_STATE__.videoFill = !window.__PM_STATE__.videoFill;
+                applyClasses();
+                syncBarUI();
+                syncPlayerStretch();
+            };
+        }
+        var fillOn = !!window.__PM_STATE__.videoFill;
+        b.textContent = fillOn ? "Fill Screen: ON" : "Fit Screen";
+        b.classList.toggle("active", fillOn);
+    }
+
+    function syncPlayerStretch() {
+        ensurePlayerFitBtn();
+        try {
+            if (typeof window.jwplayer === "function") {
+                var jw = window.jwplayer("jw");
+                if (jw && typeof jw.setConfig === "function") {
+                    jw.setConfig({ stretching: window.__PM_STATE__.videoFill ? "fill" : "uniform" });
+                }
+            }
+        } catch (e) {}
+    }
+
     function checkPlayerFullViewport() {
         if (!document.body) return;
         var playerEl = document.querySelector("#player:not(.hide), .player:not(.hide)");
@@ -1910,6 +2217,18 @@ _SCRIPT_TEMPLATE = r"""
                     cur = cur.parentElement;
                 }
             }
+            // Add quick Switch OTT button if JWPlayer hits playback error due to OTT mismatch
+            var errEl = playerEl.querySelector(".jw-error-text");
+            if (errEl && !playerEl.querySelector("#pm-player-ott-err-btn")) {
+                var swBtn = document.createElement("button");
+                swBtn.id = "pm-player-ott-err-btn";
+                swBtn.type = "button";
+                swBtn.className = "pm-ott-cta-big";
+                swBtn.style.cssText = "width:auto;height:36px;padding:0 18px;font-size:12px;margin-top:10px;";
+                swBtn.textContent = "Wrong OTT? Switch OTT Platform";
+                swBtn.onclick = function () { openOttModal(); };
+                errEl.appendChild(swBtn);
+            }
         } else if (activeVideo && !isTopFrame) {
             var p = activeVideo.parentElement;
             while (p && p !== document.documentElement) {
@@ -1922,6 +2241,14 @@ _SCRIPT_TEMPLATE = r"""
             window.__PM_STATE__.videoPlaying = isPlayingNow;
             applyClasses();
             syncBarUI();
+            if (isPlayingNow) {
+                syncPlayerStretch();
+                if (isAndroidHost) callHost("rn_post_message", JSON.stringify({ type: "PLAY_FULLSCREEN" }));
+            } else {
+                if (isAndroidHost) callHost("rn_post_message", JSON.stringify({ type: "EXIT_FULLSCREEN" }));
+            }
+        } else if (isTopFrame && isPlayingNow) {
+            ensurePlayerFitBtn();
         }
     }
 
@@ -1951,6 +2278,7 @@ _SCRIPT_TEMPLATE = r"""
         var svgDl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
         var svgFs = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
 
+        var svgOtt = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
         var bar = document.createElement("div");
         bar.id = "pm-glass-bar";
         bar.innerHTML = [
@@ -1963,7 +2291,8 @@ _SCRIPT_TEMPLATE = r"""
             '    <button type="button" class="pm-gbtn pm-desktop-only" id="pm-btn-home" title="Home">' + svgHome + '<span>Home</span></button>',
             '    <button type="button" class="pm-gbtn" id="pm-btn-reload" title="Reload">' + svgReload + '</button>',
             '  </div>',
-            '  <button type="button" class="pm-gbtn search-cta" id="pm-btn-search" title="Search All OTTs (Ctrl+K)">' + svgSearch + '<span>Search<span class="pm-mobile-hide-extra"> All</span></span></button>',
+            '  <button type="button" class="pm-gbtn search-cta" id="pm-btn-search" title="Search All OTTs (Ctrl+K)">' + svgSearch + '<span class="pm-search-lbl">Search<span class="pm-mobile-hide-extra"> All</span></span></button>',
+            '  <button type="button" class="pm-gbtn" id="pm-btn-ott" title="Switch OTT Platform">' + svgOtt + '<span>OTT</span></button>',
             '</div>',
             '<div class="pm-bar-group">',
             '  <button type="button" class="pm-gbtn pm-desktop-only active" id="pm-btn-wide" title="Toggle Widescreen">' + svgWide + '<span id="pm-wide-lbl">Widescreen</span></button>',
@@ -1983,7 +2312,7 @@ _SCRIPT_TEMPLATE = r"""
             '  <button type="button" class="pm-gbtn pm-desktop-only" id="pm-btn-mute" title="Mute / Unmute">' + svgVol + '<span id="pm-mute-lbl">Audio</span></button>',
             '  <button type="button" class="pm-gbtn pm-desktop-only" id="pm-btn-lock" title="Lock Screen">' + svgLock + '</button>',
             '  <button type="button" class="pm-gbtn pm-desktop-only" id="pm-btn-dl" title="Downloads">' + svgDl + '</button>',
-            '  <button type="button" class="pm-gbtn" id="pm-btn-dev" title="Developer Info (Dr-MrBot)"><img class="pm-dev-avatar-mini" src="' + DEV_AVATAR_URI + '" alt="Dev"><span>Dev</span></button>',
+            '  <button type="button" class="pm-gbtn" id="pm-btn-dev" title="Developer Info (Dr-MrBot)"><img class="pm-dev-avatar-mini" src="' + DEV_AVATAR_URI + '" alt="Dev"><span class="pm-dev-lbl">Dev</span></button>',
             '  <button type="button" class="pm-gbtn pm-desktop-only" id="pm-btn-fs" title="Fullscreen (F11)">' + svgFs + '<span id="pm-fs-lbl">Fullscreen</span></button>',
             '</div>'
         ].join("");
@@ -1995,6 +2324,7 @@ _SCRIPT_TEMPLATE = r"""
         bar.querySelector("#pm-btn-home").onclick = function () { callHost("go_home"); };
         bar.querySelector("#pm-btn-reload").onclick = function () { window.location.reload(); };
         bar.querySelector("#pm-btn-search").onclick = openSearchModal;
+        bar.querySelector("#pm-btn-ott").onclick = openOttModal;
         bar.querySelector("#pm-btn-dev").onclick = openDevModal;
         bar.querySelector("#pm-btn-wide").onclick = function () {
             window.__PM_STATE__.widescreen = !window.__PM_STATE__.widescreen;
@@ -2246,6 +2576,10 @@ _SCRIPT_TEMPLATE = r"""
     window.__PM_GO_BACK__ = function () {
         var sModal = document.getElementById("pm-search-modal");
         var dModal = document.getElementById("pm-dev-modal");
+        var oModal = document.getElementById("pm-ott-modal");
+        var osModal = document.getElementById("pm-ott-switch-modal");
+        if (osModal && osModal.classList.contains("open")) { osModal.classList.remove("open"); return; }
+        if (oModal && oModal.classList.contains("open")) { oModal.classList.remove("open"); return; }
         if (sModal && sModal.classList.contains("open")) { sModal.classList.remove("open"); return; }
         if (dModal && dModal.classList.contains("open")) { dModal.classList.remove("open"); return; }
         if (typeof pressfromAPP === "function") {
@@ -2271,6 +2605,7 @@ _SCRIPT_TEMPLATE = r"""
     window.__PM_ENSURE_STYLE__ = ensureStyleAndOverlays;
     window.__PM_OPEN_SEARCH__ = openSearchModal;
     window.__PM_OPEN_DEV__ = openDevModal;
+    window.__PM_OPEN_OTT__ = openOttModal;
 
     var toastTimer = null;
     window.__PM_SHOW_TOAST__ = function (title, message, color, durationMs) {

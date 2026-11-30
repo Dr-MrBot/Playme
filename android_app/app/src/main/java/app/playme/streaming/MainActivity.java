@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
@@ -319,8 +320,16 @@ public class MainActivity extends Activity {
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = enable
+                    ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+            getWindow().setAttributes(lp);
+        }
         View decor = getWindow().getDecorView();
         if (enable) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
             decor.setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                     | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -329,6 +338,7 @@ public class MainActivity extends Activity {
                     | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                     | View.SYSTEM_UI_FLAG_FULLSCREEN);
         } else {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
             decor.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
         }
         pushHostStatus(discoveryResult != null ? "Live" : "Connecting...", true);
@@ -477,7 +487,7 @@ public class MainActivity extends Activity {
             return;
         }
         webView.evaluateJavascript(
-                "(function(){var sm=document.getElementById('pm-search-modal'),dm=document.getElementById('pm-dev-modal');if((sm&&sm.classList.contains('open'))||(dm&&dm.classList.contains('open'))){window.__PM_GO_BACK__();return 'modal';}return 'pass';})()",
+                "(function(){var ids=['pm-search-modal','pm-dev-modal','pm-ott-modal','pm-ott-switch-modal'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.classList.contains('open')){window.__PM_GO_BACK__();return 'modal';}}if(document.querySelector('#player:not(.hide)')){window.__PM_GO_BACK__();return 'modal';}return 'pass';})()",
                 value -> {
                     if (value != null && value.contains("modal")) {
                         return;

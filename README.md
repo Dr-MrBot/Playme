@@ -36,8 +36,8 @@
 
 | Platform | Package | Size | Requirements | Direct Download |
 | :--- | :--- | :--- | :--- | :--- |
-| **Android** | `Playme.apk` (`app.playme.streaming`) | ~521 KB | Android 7.0+ (API 24+) | [**Download Playme.apk**](https://github.com/Dr-MrBot/Playme/raw/main/Playme.apk) |
-| **Windows** | `Playme.exe` (x64 Portable) | ~19.6 MB | Windows 10 / 11 + WebView2 Runtime | [**Download Playme.exe**](https://github.com/Dr-MrBot/Playme/raw/main/Playme.exe) |
+| **Android** | `Playme.apk` (`app.playme.streaming`) | ~525 KB | Android 7.0+ (API 24+) | [**Download Playme.apk**](https://github.com/Dr-MrBot/Playme/raw/main/Playme.apk) |
+| **Windows** | `Playme.exe` (x64 Portable) | ~19.5 MB | Windows 10 / 11 + WebView2 Runtime | [**Download Playme.exe**](https://github.com/Dr-MrBot/Playme/raw/main/Playme.exe) |
 
 > **Android Install Tip:** After downloading `Playme.apk`, allow **"Install from Unknown Sources"** if prompted by Android package installer and open **Playme**.
 
@@ -78,11 +78,11 @@
 
 - **Liquid Glass UI Architecture**
   - Frosted translucent midnight-violet glass panels (`backdrop-filter: blur(...) saturate(...)`), specular rim highlights, single unified top dock, and responsive layouts tailored separately for desktop widescreen and phone screens.
-- **Unified Multi-OTT Search & Smart Watch (`Ctrl+K`)**
-  - Search titles across **Netflix**, **Prime Video**, and **Disney+ Hotstar** in one modal (`ADSearch=true`) with platform filter tabs and instant **Popular Searches** chips.
-  - Clicking any result automatically probes the catalog and switches the active OTT context behind the scenes—no manual OTT switching required.
-- **Full-Viewport Playback & Desktop Controls**
-  - Edge-to-edge full-screen video (`100vw × 100vh`) with **Fit / Cover** aspect toggle (`V`), **Widescreen / Compact** view toggle, WebView zoom (`Ctrl +/-/0`), hardware screen brightness slider (`screen_brightness_control` + dim fallback), quick screen lock (`Ctrl+L`), audio mute (`M`), and `F11` fullscreen.
+- **Unified Multi-OTT Search & Smart OTT Switcher (`Ctrl+K`)**
+  - Search titles across **Netflix**, **Prime Video**, **Disney+ Hotstar**, and every discovered OTT platform in one modal (`ADSearch=true`) with platform filter tabs and instant **Popular Searches** chips.
+  - Clicking a title that belongs to a different OTT automatically opens a **Cross-OTT Prompt Popup** showing the detected platform (`Switch to <OTT> & Watch`), plus an anytime **OTT Switcher** button in the top dock to jump between all OTT platforms cleanly.
+- **Edge-to-Edge Fill Screen & Playback Controls**
+  - Full-viewport video (`100vw × 100vh`) removing black 4-sided margins, defaulting to **Fill Screen (`cover`)** on Android with cutout-aware `SHORT_EDGES` immersive landscape display and a floating **Fill Screen / Fit Screen** (`V`) toggle, **Widescreen / Compact** view toggle, WebView zoom (`Ctrl +/-/0`), brightness slider, quick lock (`Ctrl+L`), mute (`M`), and `F11` fullscreen.
 - **Mobile Pro OTT Dock (`Playme.apk`)**
   - Clean single-row floating glass bottom navigation (**Home | Series | Playme Logo | Movies | Setting | Dev**), immersive landscape video fullscreen handling (`onShowCustomView`), Android `DownloadManager` integration, and persistent cookies.
 - **Client-Side Ad & Tracker Cleanup**
